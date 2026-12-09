@@ -13,6 +13,12 @@ def charger_params():
 
 
 def preparer(df, seuil):
+    """Prépare le jeu de données pour l'entraînement.
+
+    Garde les variables numériques, supprime les lignes incomplètes, puis
+    ne conserve que les colonnes dont la corrélation absolue avec SalePrice
+    dépasse `seuil`. SalePrice est toujours conservée (corrélation = 1).
+    """
     df = df.select_dtypes(include="number").dropna()
     corr = df.corr()[CIBLE].abs()
     colonnes = corr[corr > seuil].index.tolist()
