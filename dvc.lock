@@ -13,20 +13,20 @@ stages:
       size: 1082
     params:
       params.yaml:
-        process.corr_threshold: 0.6
+        process.corr_threshold: 0.4
     outs:
     - path: data/processed
       hash: md5
-      md5: 65094f28670b1f3b98e6d9da4dab347c.dir
-      size: 32478
+      md5: 7de6fcfd574c546f11c39e4876450f20.dir
+      size: 63728
       nfiles: 1
   split:
     cmd: python src/split.py
     deps:
     - path: data/processed
       hash: md5
-      md5: 65094f28670b1f3b98e6d9da4dab347c.dir
-      size: 32478
+      md5: 7de6fcfd574c546f11c39e4876450f20.dir
+      size: 63728
       nfiles: 1
     - path: src/split.py
       hash: md5
@@ -40,44 +40,48 @@ stages:
     outs:
     - path: data/split
       hash: md5
-      md5: 1a8445fdd12f1cb3e51f45660dbb8ab8.dir
-      size: 32553
+      md5: c8a7fc8599c9d236b5383302db5d84ce.dir
+      size: 63882
       nfiles: 4
   train:
     cmd: python src/train.py
     deps:
     - path: data/split
       hash: md5
-      md5: 1a8445fdd12f1cb3e51f45660dbb8ab8.dir
-      size: 32553
+      md5: c8a7fc8599c9d236b5383302db5d84ce.dir
+      size: 63882
       nfiles: 4
     - path: src/train.py
       hash: md5
-      md5: 8425b681463917ecad006dd563996307
-      size: 520
+      md5: 379568946785f1d5bcddb2addceb920e
+      size: 938
+    params:
+      params.yaml:
+        train.model: regression_lineaire
+        train.seed: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 3bd96728735da37dff78764e8fcdb329
-      size: 679
+      md5: e439c30210edd8980cc121a607ae3944
+      size: 884
   evaluate:
     cmd: python src/eval.py
     deps:
     - path: data/split
       hash: md5
-      md5: 1a8445fdd12f1cb3e51f45660dbb8ab8.dir
-      size: 32553
+      md5: c8a7fc8599c9d236b5383302db5d84ce.dir
+      size: 63882
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: 3bd96728735da37dff78764e8fcdb329
-      size: 679
+      md5: e439c30210edd8980cc121a607ae3944
+      size: 884
     - path: src/eval.py
       hash: md5
-      md5: 12bf67cef093d52a73ab222b24ee958a
-      size: 1647
+      md5: 2a2e50a95f66ed3ccd9a83de3ac7d5f7
+      size: 1876
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 97a3fc2f04589f904f4ba380e401c34d
-      size: 138
+      md5: cd08bbdeafb24596bf39b460500e3958
+      size: 139
