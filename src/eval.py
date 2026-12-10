@@ -44,9 +44,18 @@ def main():
     params = yaml.safe_load(open("params.yaml", encoding="utf-8"))
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     with mlflow.start_run():
-        mlflow.log_params({**params["process"], **params["split"]})
+        mlflow.log_params({
+            **params["process"],
+            **params["split"],
+            "model": params["train"]["model"],
+            "train_seed": params["train"]["seed"],
+        })
         mlflow.log_metrics(metriques)
-        mlflow.sklearn.log_model(modele, name="model")
+        mlflow.sklearn.log_model(
+            modele,
+            name="model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"],
+        )
         mlflow.set_tag("git_commit", sha)
         mlflow.log_artifact("dvc.lock")
 
