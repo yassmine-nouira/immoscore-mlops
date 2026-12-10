@@ -13,6 +13,7 @@ from sklearn.metrics import mean_squared_error, r2_score
 MODELE = Path("models/model.pkl")
 SPLIT = Path("data/split")
 SORTIE = Path("reports/metrics.json")
+PREDICTIONS = Path("reports/predictions.csv")
 
 
 def rmse(y_vrai, y_prevu):
@@ -40,6 +41,9 @@ def main():
 
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(metriques, indent=2), encoding="utf-8")
+    pd.DataFrame({"reel": y_test.values, "prevu": pred_test}).to_csv(
+        PREDICTIONS, index=False
+    )
 
     params = yaml.safe_load(open("params.yaml", encoding="utf-8"))
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()

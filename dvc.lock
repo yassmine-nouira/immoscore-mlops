@@ -57,13 +57,13 @@ stages:
       size: 938
     params:
       params.yaml:
-        train.model: regression_lineaire
+        train.model: foret_aleatoire
         train.seed: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: e439c30210edd8980cc121a607ae3944
-      size: 884
+      md5: 17c6d8249393759f01e6538df8d520e3
+      size: 7922609
   evaluate:
     cmd: python src/eval.py
     deps:
@@ -74,14 +74,18 @@ stages:
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: e439c30210edd8980cc121a607ae3944
-      size: 884
+      md5: 17c6d8249393759f01e6538df8d520e3
+      size: 7922609
     - path: src/eval.py
       hash: md5
-      md5: 2a2e50a95f66ed3ccd9a83de3ac7d5f7
-      size: 1876
+      md5: fe99c2705ca64ffa0eb1bdbdc88d1012
+      size: 2031
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: cd08bbdeafb24596bf39b460500e3958
+      md5: 6c25fb53bb49f66710549919ec6c0175
       size: 139
+    - path: reports/predictions.csv
+      hash: md5
+      md5: 4f2e672ca2e427a27f9572a678c85c80
+      size: 3777
