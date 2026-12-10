@@ -58,6 +58,7 @@ def main():
         mlflow.sklearn.log_model(
             modele,
             name="model",
+            registered_model_name="immoscore-price-estimator",
             skops_trusted_types=["sklearn.tree._tree.Tree"],
         )
         mlflow.set_tag("git_commit", sha)
